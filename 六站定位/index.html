@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>豆脚 · 02–07 现场导航</title>
+<link rel="stylesheet" href="style.css">
+<header>
+ <div class="brand"><i>⌖</i>豆脚 <span>02–07 现场导航</span></div>
+ <div class="tools"><a href="六站贴标图.jpg" target="_blank">布标图 ↗</a><a href="说明.html" target="_blank">现场指南 ↗</a>
+ <button id="settings">标定与布点</button></div>
+</header>
+<main>
+ <section class="bar">
+ <div class="group"><button class="primary" id="connectBoth">连接两路</button>
+ <button id="capture" disabled>● 开始双录</button><button id="cue" disabled title="快捷键 S">打同步点</button>
+ <span id="clock">00:00:00</span></div>
+ <div class="group"><button id="refresh">刷新设备</button><button id="sim">模拟走一遍</button></div>
+ </section>
+ <div id="captureStatus" role="status">顶摄优先选 2MP USB，机身优先选 iPhone。只在点击「开始双录」后保存视频。</div>
+ <section class="grid">
+ <article class="panel cams">
+ <div class="title"><h2>双路画面</h2><span class="badge" id="liveCount">0 / 2</span></div>
+ <div class="feeds">
+ <section><div class="feedTitle"><span>顶摄 · 定位</span><small id="topInfo">未连接</small></div>
+ <div id="monitor" class="viewport"><video id="topVideo" autoplay muted playsinline></video><img id="fake" hidden alt="模拟标记"><canvas id="overlay"></canvas><div id="placeholder">2MP USB Camera</div></div>
+ <div class="pick"><select id="camList" aria-label="顶摄设备"><option value="">自动选择 2MP USB</option></select><button id="cam">连接</button></div></section>
+ <section><div class="feedTitle"><span>机身 · 前视</span><small id="bodyInfo">未连接</small></div>
+ <div class="viewport"><video id="frontVideo" autoplay muted playsinline></video><div id="frontPlaceholder">iPhone 连续互通相机</div></div>
+ <div class="pick"><select id="bodyList" aria-label="机身设备"><option value="">自动选择 iPhone</option></select><button id="frontConnect">连接</button></div></section>
+ </div>
+ <small class="mutedNote">原片不录麦克风 · 按 S 添加同步点</small>
+ </article>
+ <article class="panel mapPanel">
+ <div class="title"><h2>主厅位置</h2><span id="mode" class="badge">待连接</span><div class="group"><span class="key robot">豆脚 00</span><span class="key person">我 99</span></div></div>
+ <div id="mapWrap"><canvas id="map" width="1100" height="980"></canvas>
+ <div id="simLabel" hidden>模拟画面 · 非现场位置</div></div>
+ <div id="stationState">等待门厅 02，01 仅作回程参考</div>
+ <div class="positions"><div><small class="robot">豆脚 · 00</small><b id="robot">未定位</b></div><div><small class="person">我的标记 · 99</small><b id="human">未定位</b></div><div><small>两标间距</small><b id="gap">—</b></div></div>
+ <div id="quality">地标沿用纸面坐标，位置精度待量尺核验。</div>
+ </article>
+ <article class="panel right">
+  <div class="title"><h2>到站播报</h2><div class="group"><button id="edit">调整路线</button><button id="reset">重走</button></div></div>
+  <div class="trigger"><label for="trigger">播报依据</label><select id="trigger"><option value="landmark">按顺序认地标</option><option value="metric">00 同框测距</option></select></div>
+ <div id="triggerInfo"></div>
+ <div class="next"><button id="tagPreview" aria-label="核对下一张地标" title="点开核对地标"><img id="tagPicture" alt=""></button><span id="next"></span><button id="skip">跳过</button><progress max="1" value="0"></progress></div>
+  <div id="stops"></div>
+  <div class="row"><button id="auto" class="primary">开启到站播报</button><button id="mute">停止声音</button></div>
+  <div id="audioState">点 ▶ 可试听。自动播报按路线顺序，每站一次。</div>
+  <details><summary>木头人口令</summary><div class="group"><button data-clip="7">开始</button><button data-clip="8">定格</button><button data-clip="9">收尾</button></div></details>
+ </article>
+ </section>
+ <section class="bottom">
+ <div class="readings"><div class="group"><h2 id="detect">等待画面</h2><small id="stats">Mac 本机处理</small></div><p id="feedback">连接两路后即可预览。顶摄拍到地标与 00，地图显示豆脚。</p>
+ <p id="tracking"></p></div><div class="group"><button id="verify">20 cm 实测</button><button id="record">导出轨迹</button><button id="manualSim" hidden>模拟下一站</button></div>
+ </section>
+</main>
+<dialog id="dialog"><form method="dialog" class="title"><h2 id="dialogTitle"></h2><button>关闭</button></form><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="logic.js"></script><script src="ui.js"></script><script src="dual.js"></script>
+</html>

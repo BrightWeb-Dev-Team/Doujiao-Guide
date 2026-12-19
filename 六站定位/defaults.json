@@ -1,0 +1,89 @@
+{
+  "stops": [
+    {
+      "photo": 5,
+      "id": 2,
+      "name": "门厅",
+      "x": 0.45,
+      "z": 6.0,
+      "hint": "拱门进主厅后靠边放，留出门口和疏散带。",
+      "voice": 1,
+      "angle": 0,
+      "measured": false,
+      "radius": 0.75
+    },
+    {
+      "photo": 6,
+      "id": 3,
+      "name": "侧廊",
+      "x": 0.45,
+      "z": 2.6,
+      "hint": "靠观察窗一侧，避开设备间门扇。",
+      "voice": 2,
+      "angle": 0,
+      "measured": false,
+      "radius": 0.75
+    },
+    {
+      "photo": 4,
+      "id": 4,
+      "name": "展示区",
+      "x": 0.45,
+      "z": -1.0,
+      "hint": "展板或立牌前方净空，别贴在墙上。",
+      "voice": 3,
+      "angle": 0,
+      "measured": false,
+      "radius": 0.75
+    },
+    {
+      "photo": 3,
+      "id": 5,
+      "name": "选手区",
+      "x": 0.45,
+      "z": -6.45,
+      "hint": "桌椅外侧通道，远离电线和背包。",
+      "voice": 4,
+      "angle": 0,
+      "measured": false,
+      "radius": 0.75
+    },
+    {
+      "photo": 2,
+      "id": 6,
+      "name": "观众区",
+      "x": -5.0,
+      "z": -6.45,
+      "hint": "第一排椅子左前方，留出观众进出位置。",
+      "voice": 5,
+      "angle": 0,
+      "measured": false,
+      "radius": 0.75
+    },
+    {
+      "photo": 1,
+      "id": 7,
+      "name": "舞台前",
+      "x": -11.35,
+      "z": -6.45,
+      "hint": "舞台左侧音箱前的空地，避开门、地灯和台阶。",
+      "voice": 6,
+      "angle": 0,
+      "measured": false,
+      "radius": 0.75
+    }
+  ],
+  "robotHeight": 0.5,
+  "humanHeight": 0.85,
+  "robotSize": 0.06,
+  "humanSize": 0.08,
+  "groundSize": 0.16,
+  "camHeight": 1.65,
+  "hfov": 75,
+  "dwell": 0.6,
+  "extra": [],
+  "trigger": "landmark",
+  "returnTag": 1,
+  "heightMeasured": false,
+  "mapSource": "printed"
+}
