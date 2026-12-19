@@ -409,4 +409,3 @@ async function init(){
  const loaded=await post('config');cfg=loaded.cfg;lens=loaded.lens;route=new Route(cfg.stops,cfg.dwell,cfg.trigger)
  updateList();dual.init()
 }
-
